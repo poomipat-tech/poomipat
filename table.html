@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านค้าหรรษา</title>
+    <!-- ฟอนต์ภาษาไทยสไตล์โมเดิร์น (Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #10b981;       /* สีเขียวมรกตสดใส เข้ากับผลไม้ */
+            --primary-dark: #059669;
+            --bg-body: #f8fafc;       /* พื้นหลังเทาอ่อนสบายตา */
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ส่วนหัวเว็บไซต์ (Header) */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge-shop {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* การ์ดหลักครอบเนื้อหา */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+        }
+
+        /* ตารางสไตล์โมเดิร์น */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        thead th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        thead th:first-child { border-top-left-radius: 12px; }
+        thead th:last-child { border-top-right-radius: 12px; }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            vertical-align: middle;
+        }
+
+        .item-id {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        /* รูปภาพสินค้า */
+        .product-img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+            display: block;
+        }
+
+        tbody tr:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        /* ราคาและป้ายกำกับ */
+        .price {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .unit-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ส่วนวิดีโอ */
+        .video-section {
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 1.5rem auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .btn-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-youtube:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ส่วนหัว -->
+        <header>
+            <span class="badge-shop">ร้านค้าหรรษา • ผลไม้คัดเกรด</span>
+            <h1>ไม่ดูจะเสียใจ</h1>
+            <p>รวมผลไม้สดใหม่คุณภาพดี ราคาเป็นกันเอง ส่งตรงถึงมือคุณ</p>
+        </header>
+
+        <!-- การ์ดรายการสินค้า -->
+        <section class="card">
+            <h2 class="section-title">🛒 รายการสินค้า</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>รหัสสินค้า</th>
+                            <th>รูปภาพประกอบ</th>
+                            <th>ชื่อสินค้า</th>
+                            <th>ราคาต่อหน่วย</th>
+                            <th>หน่วย</th>
+                            <th>จำนวนสินค้า</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="item-id">#01</td>
+                            <td>
+                                <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfBDThTYbjshCV49XXd1exQjVAb1NGxfM7xc1dRKy84Pxu4TOO_TO1s_D8&s=10" alt="ทุเรียน">
+                            </td>
+                            <td class="item-name">ทุเรียนหมอนทอง</td>
+                            <td class="price">฿1,000</td>
+                            <td class="unit-text">บาท (THB)</td>
+                            <td><span class="stock-badge">10 ลูก</span></td>
+                        </tr>
+                        <tr>
+                            <td class="item-id">#02</td>
+                            <td>
+                                <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3K9echvrs48eoBT-qmQ80Wme4O17LQOPzZczr3tkzxw&s=10" alt="องุ่น">
+                            </td>
+                            <td class="item-name">องุ่น</td>
+                            <td class="price">฿100</td>
+                            <td class="unit-text">บาท (THB)</td>
+                            <td><span class="stock-badge">10 ลูก</span></td>
+                        </tr>
+                        <tr>
+                            <td class="item-id">#03</td>
+                            <td>
+                                <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkyXqTxrc2E_nkFtCCql9H6-U96lp9lu5_OUKqSOVIvA&s=10" alt="กล้วยหอม">
+                            </td>
+                            <td class="item-name">กล้วยหอม</td>
+                            <td class="price">฿30</td>
+                            <td class="unit-text">บาท (THB)</td>
+                            <td><span class="stock-badge">1 ลูก</span></td>
+                        </tr>
+                        <tr>
+                            <td class="item-id">#04</td>
+                            <td>
+                                <img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN4A86AazU-HLiZeO_UQKJfcL9jZ6R4kyRtjFD3mAY8Q&s=10" alt="ชมพู่">
+                            </td>
+                            <td class="item-name">ชมพู่</td>
+                            <td class="price">฿20</td>
+                            <td class="unit-text">บาท (THB)</td>
+                            <td><span class="stock-badge">1 พวง</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- การ์ดวิดีโอ -->
+        <section class="card video-section">
+            <h2 class="section-title" style="justify-content: center;">🎬 ตัวอย่างความอร่อย</h2>
+            
+            <!-- ใช้ iframe เพื่อให้เล่นลิงก์ YouTube ได้จริงบนหน้าเว็บ -->
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/Aq5WXmQQooo" 
+                    title="ตัวอย่างความอร่อย" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <a href="https://youtu.be/Aq5WXmQQooo?si=eDtPTaE4DXPTMrMD" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+                ▶ รับชมวิดีโอพิเศษบน YouTube
+            </a>
+        </section>
+    </div>
+
+</body>
+</html>
